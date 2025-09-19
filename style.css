@@ -1,0 +1,100 @@
+body {
+  margin: 0;
+  font-family: "Helvetica Neue", sans-serif;
+  background: #fafafa;
+  color: #222;
+}
+
+header {
+  background: #fff;
+  padding: 15px 40px;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  border-bottom: 2px solid #eee;
+}
+header h1 {
+  font-size: 22px;
+}
+nav a {
+  margin-left: 20px;
+  text-decoration: none;
+  color: #222;
+  font-weight: bold;
+}
+nav a:hover {
+  color: #009688;
+}
+
+.products {
+  display: flex;
+  justify-content: center;
+  gap: 20px;
+  padding: 40px;
+}
+.card {
+  background: #fff;
+  border-radius: 10px;
+  padding: 20px;
+  text-align: center;
+  width: 220px;
+  box-shadow: 0 3px 10px rgba(0,0,0,0.05);
+}
+.card img {
+  max-width: 100%;
+  border-radius: 10px;
+}
+.card button {
+  background: #009688;
+  border: none;
+  color: #fff;
+  padding: 10px;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.card button:hover {
+  background: #00796b;
+}
+
+.cart-page {
+  padding: 30px;
+}
+.cart-page ul li {
+  background: #fff;
+  margin-bottom: 10px;
+  padding: 10px;
+  border-radius: 5px;
+  display: flex;
+  justify-content: space-between;
+}
+.cart-page button {
+  margin-top: 20px;
+  padding: 12px;
+  background: #009688;
+  border: none;
+  color: #fff;
+  border-radius: 5px;
+  cursor: pointer;
+}
+.cart-page button:hover {
+  background: #00796b;
+}
+
+/* 🔍 Search Bar */
+.search-bar {
+  text-align: center;
+  margin: 20px 0;
+}
+.search-bar input {
+  width: 60%;
+  max-width: 400px;
+  padding: 12px 15px;
+  font-size: 16px;
+  border-radius: 25px;
+  border: 2px solid #ddd;
+  outline: none;
+  transition: 0.3s;
+}
+.search-bar input:focus {
+  border-color: #ff9800; /* change color per theme if needed */
+}

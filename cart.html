@@ -1,0 +1,59 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Your Cart - Flashify</title>
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+  <header>
+    <h1>Your Cart</h1>
+    <nav>
+      <a href="index.html">Home</a>
+    </nav>
+  </header>
+
+  <section class="cart-page">
+    <ul id="cart-items"></ul>
+    <h3 id="total">Total: $0.00</h3>
+    <button onclick="checkout()">Checkout</button>
+  </section>
+
+  <script>
+    function renderCart() {
+      let cart = JSON.parse(localStorage.getItem("cart2")) || [];
+      let cartItems = document.getElementById("cart-items");
+      let totalElement = document.getElementById("total");
+
+      cartItems.innerHTML = "";
+      let total = 0;
+
+      cart.forEach((item, index) => {
+        total += item.price;
+        let li = document.createElement("li");
+        li.innerHTML = `${item.product} - $${item.price.toFixed(2)} 
+          <button onclick="removeFromCart(${index})">❌</button>`;
+        cartItems.appendChild(li);
+      });
+
+      totalElement.textContent = `Total: $${total.toFixed(2)}`;
+    }
+
+    function removeFromCart(index) {
+      let cart = JSON.parse(localStorage.getItem("cart2")) || [];
+      cart.splice(index, 1);
+      localStorage.setItem("cart2", JSON.stringify(cart));
+      renderCart();
+    }
+
+    function checkout() {
+      alert("Thank you for shopping at Flashify!");
+      localStorage.removeItem("cart2");
+      renderCart();
+    }
+
+    renderCart();
+  </script>
+</body>
+</html>
